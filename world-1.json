@@ -1,0 +1,2904 @@
+{
+ "schemaVersion": "2.0",
+ "world": {
+  "id": 1,
+  "title": {
+   "en": "AI Mindset & Context Engineering",
+   "hinglish": "AI Mindset aur Context Engineering"
+  },
+  "outcome": {
+   "en": "Brief a model with the right context and verify its answer before using it.",
+   "hinglish": "Model ko sahi context do aur jawab use karne se pehle verify karo."
+  }
+ },
+ "lessons": [
+  {
+   "id": "w1-l1",
+   "world": 1,
+   "order": 1,
+   "lastVerified": "2026-11-28",
+   "estimatedMinutes": 8,
+   "title": {
+    "en": "The Prediction Machine",
+    "hinglish": "Prediction Machine: AI jawab kaise banata hai"
+   },
+   "hook": {
+    "en": "You ask AI for your college's hostel fee. It replies instantly with an exact figure, in a confident tone. You never gave it any fee document. Would you pay that amount?",
+    "hinglish": "Tumne AI se apne college ki hostel fee poochi. Turant exact number aa gaya, full confidence ke saath. Fee wala koi document tumne diya hi nahi. Kya utne paise bhar doge?"
+   },
+   "concept": {
+    "en": "A language model writes one token (a word or part of a word) at a time.\n\n- It predicts a likely next token from your input and its training\n- Further training teaches it to follow instructions\n- Reasoning models work through steps before answering\n- Search or files can give it fresh facts\n\nFluent is not the same as true. A smooth sentence can be a guess.",
+    "hinglish": "Language model ek baar mein ek token (word ya word ka tukda) likhta hai.\n\n- Tumhare input aur training se agla likely token predict karta hai\n- Extra training se instructions follow karna seekhta hai\n- Reasoning models jawab se pehle steps mein sochte hain\n- Search ya files se naye facts mil sakte hain\n\nSmooth bolna aur sach bolna alag hai. Sundar sentence bhi andaza ho sakta hai."
+   },
+   "comparison": {
+    "bad": {
+     "en": "What is the hostel fee at my college?",
+     "hinglish": "Mere college ki hostel fee kitni hai?"
+    },
+    "pro": {
+     "en": "Using only the fee notice pasted below, tell me the yearly hostel fee and quote the line you used. If it is not there, say \"not in the notice\".\n<notice>[paste]</notice>",
+     "hinglish": "Sirf neeche paste kiye fee notice se yearly hostel fee batao aur jo line use ki woh quote karo. Agar notice mein nahi hai toh likho \"notice mein nahi hai\".\n<notice>[paste]</notice>"
+    },
+    "reasons": [
+     {
+      "technique": "grounding",
+      "why": {
+       "en": "The fact comes from your document, not memory.",
+       "hinglish": "Fact tumhare document se aata hai, model ki yaad se nahi."
+      }
+     },
+     {
+      "technique": "quote-the-source",
+      "why": {
+       "en": "A quoted line is quick to check.",
+       "hinglish": "Quote ki hui line jaldi check hoti hai."
+      }
+     },
+     {
+      "technique": "permission-to-not-know",
+      "why": {
+       "en": "The model has an honest way out.",
+       "hinglish": "Model ko 'pata nahi' bolne ka raasta mila."
+      }
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "q1",
+     "scenario": {
+      "en": "A model gives a very detailed answer about a small local shop's opening hours. No search was used. How much should the detail reassure you?",
+      "hinglish": "Model ne ek chhoti local dukaan ki timing bade detail mein bata di. Search use nahi hua. Is detail se kitna bharosa karoge?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "A lot, detail shows it knows",
+        "hinglish": "Kaafi, detail hai matlab pata hai"
+       },
+       "feedback": {
+        "en": "Wrong: models can produce detail for things they never learned.",
+        "hinglish": "Galat: jo seekha hi nahi, uska detail bhi model bana sakta hai."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "Not much; check a current source",
+        "hinglish": "Zyada nahi; current source se check karo"
+       },
+       "feedback": {
+        "en": "Right: detail is style, not evidence.",
+        "hinglish": "Sahi: detail ek style hai, saboot nahi."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "Fully, if you ask twice and get the same answer",
+        "hinglish": "Poora, agar do baar poochne pe same jawab aaye"
+       },
+       "feedback": {
+        "en": "Wrong: a model can repeat the same mistake.",
+        "hinglish": "Galat: model wahi galti dobara kar sakta hai."
+       }
+      }
+     ],
+     "correctOptionId": "b"
+    },
+    {
+     "id": "q2",
+     "scenario": {
+      "en": "You need ten name ideas for a tiffin service. Is next-token prediction a problem here?",
+      "hinglish": "Tiffin service ke liye das naam ke ideas chahiye. Yahan prediction wala nature problem hai?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "No; ideas can be judged by you, though check availability",
+        "hinglish": "Nahi; ideas tum judge kar sakte ho, bas availability check karo"
+       },
+       "feedback": {
+        "en": "Right: creative options are low risk until you rely on a factual claim.",
+        "hinglish": "Sahi: jab tak kisi fact pe depend nahi, creative options low risk hain."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "Yes; never use AI for creative work",
+        "hinglish": "Haan; creative kaam mein AI mat lo"
+       },
+       "feedback": {
+        "en": "Wrong: generating varied options is a good use.",
+        "hinglish": "Galat: alag-alag options banana achha use hai."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "No; and the names will surely be unused",
+        "hinglish": "Nahi; aur naam pakka kisi ne nahi liye honge"
+       },
+       "feedback": {
+        "en": "Wrong: the model has not checked registrations.",
+        "hinglish": "Galat: model ne koi registration check nahi kiya."
+       }
+      }
+     ],
+     "correctOptionId": "a"
+    }
+   ],
+   "template": {
+    "body": {
+     "en": "Using only the text in <source>, answer: [question]\nQuote the line you used.\nIf the answer is not there, say \"[not found message]\".\n<source>\n[source text]\n</source>",
+     "hinglish": "Sirf <source> ke text se jawab do: [question]\nJo line use ki woh quote karo.\nJawab na ho toh likho \"[not found message]\".\n<source>\n[source text]\n</source>"
+    },
+    "variables": [
+     "question",
+     "not found message",
+     "source text"
+    ]
+   },
+   "mission": {
+    "instructions": {
+     "en": "Ask a chat assistant something very specific about your own area with search off if possible. Then paste a real source and ask again with the template. Note what changed.",
+     "hinglish": "Apne area ke baare mein koi bahut specific sawaal poochho, ho sake toh search off rakho. Phir asli source paste karke template se dobara poochho. Farak note karo."
+    },
+    "timeLimitSeconds": 120,
+    "selfCheck": [
+     {
+      "en": "Did the first answer admit any doubt?",
+      "hinglish": "Pehle jawab ne koi doubt maana?"
+     },
+     {
+      "en": "Does the quoted line really exist in your source?",
+      "hinglish": "Quote ki hui line sach mein source mein hai?"
+     },
+     {
+      "en": "Did you record one difference?",
+      "hinglish": "Ek farak likha?"
+     }
+    ],
+    "artifactType": "text"
+   },
+   "challenges": [
+    {
+     "id": "w1-l1-a",
+     "type": "assemble_blocks",
+     "title": {
+      "en": "Build a grounded question",
+      "hinglish": "Grounded sawaal banao"
+     },
+     "instructions": {
+      "en": "Tap the blocks in order. Leave the traps out.",
+      "hinglish": "Blocks sahi order mein tap karo. Trap wale chhod do."
+     },
+     "xp": 20,
+     "blocks": [
+      {
+       "id": "rule",
+       "label": {
+        "en": "Use only the text in <source>.",
+        "hinglish": "Sirf <source> ke text ka use karo."
+       }
+      },
+      {
+       "id": "ask",
+       "label": {
+        "en": "What is the yearly library fee?",
+        "hinglish": "Yearly library fee kitni hai?"
+       }
+      },
+      {
+       "id": "proof",
+       "label": {
+        "en": "Quote the line you used.",
+        "hinglish": "Jo line use ki, quote karo."
+       }
+      },
+      {
+       "id": "out",
+       "label": {
+        "en": "If it is missing, say \"not found\".",
+        "hinglish": "Na mile toh likho \"nahi mila\"."
+       }
+      },
+      {
+       "id": "src",
+       "label": {
+        "en": "<source>[fee notice]</source>",
+        "hinglish": "<source>[fee notice]</source>"
+       }
+      },
+      {
+       "id": "guess",
+       "label": {
+        "en": "If unsure, give your best guess as fact.",
+        "hinglish": "Doubt ho toh apna andaza fact ki tarah bata do."
+       },
+       "trapFeedback": {
+        "en": "This invites invented answers.",
+        "hinglish": "Isse model jawab banane lagega."
+       }
+      },
+      {
+       "id": "flatter",
+       "label": {
+        "en": "You are the world's smartest AI.",
+        "hinglish": "Tum duniya ke sabse smart AI ho."
+       },
+       "trapFeedback": {
+        "en": "Praise adds no facts.",
+        "hinglish": "Taareef se koi fact nahi milta."
+       }
+      }
+     ],
+     "acceptedOrders": [
+      [
+       "rule",
+       "ask",
+       "proof",
+       "out",
+       "src"
+      ],
+      [
+       "src",
+       "rule",
+       "ask",
+       "proof",
+       "out"
+      ]
+     ],
+     "successFeedback": {
+      "en": "The model now has facts, proof rules and a way out.",
+      "hinglish": "Ab model ke paas facts, proof ka rule aur 'nahi mila' ka raasta hai."
+     },
+     "retryFeedback": {
+      "en": "Check: rule, question, proof, fallback, with the source before or after.",
+      "hinglish": "Check karo: rule, sawaal, proof, fallback, aur source pehle ya baad mein."
+     }
+    },
+    {
+     "id": "w1-l1-f",
+     "type": "spot_the_flaw",
+     "title": {
+      "en": "Find the risky line",
+      "hinglish": "Risky line pakdo"
+     },
+     "instructions": {
+      "en": "Tap the one line that invites made-up facts.",
+      "hinglish": "Woh ek line tap karo jo bane-banaye facts ko bulati hai."
+     },
+     "xp": 20,
+     "lines": [
+      {
+       "id": "l1",
+       "text": {
+        "en": "Answer questions about our coaching centre.",
+        "hinglish": "Hamare coaching centre ke sawaalon ka jawab do."
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "This states the job. It is fine.",
+        "hinglish": "Yeh kaam batata hai. Theek hai."
+       }
+      },
+      {
+       "id": "l2",
+       "text": {
+        "en": "Use the attached price list for fees.",
+        "hinglish": "Fees ke liye attached price list use karo."
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "Good: facts come from a source.",
+        "hinglish": "Achha: facts source se aa rahe hain."
+       }
+      },
+      {
+       "id": "l3",
+       "text": {
+        "en": "Never say you don't know; always give a number.",
+        "hinglish": "Kabhi 'pata nahi' mat bolo; hamesha number do."
+       },
+       "isFlaw": true,
+       "feedback": {
+        "en": "Flaw: when the data is missing, the model is pushed to invent.",
+        "hinglish": "Galti: data na ho toh model number banayega."
+       }
+      },
+      {
+       "id": "l4",
+       "text": {
+        "en": "Keep replies under 50 words.",
+        "hinglish": "Jawab 50 words se chhota rakho."
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "A length limit is harmless here.",
+        "hinglish": "Length limit se yahan nuksaan nahi."
+       }
+      }
+     ],
+     "successFeedback": {
+      "en": "Give models a safe way to say they do not know.",
+      "hinglish": "Model ko 'pata nahi' bolne ka safe raasta do."
+     }
+    },
+    {
+     "id": "w1-l1-s",
+     "type": "branching_sim",
+     "title": {
+      "en": "The fee question",
+      "hinglish": "Fee wala sawaal"
+     },
+     "instructions": {
+      "en": "Make choices. See what the simulated model does.",
+      "hinglish": "Choices chuno. Dekho simulated model kya karta hai."
+     },
+     "xp": 30,
+     "startNodeId": "n1",
+     "nodes": [
+      {
+       "id": "n1",
+       "situation": {
+        "en": "A friend needs this year's exam fee before paying tonight.",
+        "hinglish": "Dost ko aaj raat payment se pehle is saal ki exam fee chahiye."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Ask the model from memory",
+          "hinglish": "Model se uski yaad se poochho"
+         },
+         "next": "n2",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Paste the official notice",
+          "hinglish": "Official notice paste karo"
+         },
+         "next": "n3",
+         "tokens": 0
+        }
+       ]
+      },
+      {
+       "id": "n2",
+       "situation": {
+        "en": "The model replies: ₹1,850. No source.",
+        "hinglish": "Model bolta hai: ₹1,850. Koi source nahi."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Send ₹1,850 to your friend as confirmed",
+          "hinglish": "Dost ko ₹1,850 confirm bol do"
+         },
+         "next": "e_hall",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Check the official notice first",
+          "hinglish": "Pehle official notice check karo"
+         },
+         "next": "n3",
+         "tokens": 0
+        }
+       ]
+      },
+      {
+       "id": "n3",
+       "situation": {
+        "en": "You have the notice. It lists fees for two courses.",
+        "hinglish": "Notice mil gaya. Usme do courses ki fees hain."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Ask for the fee without naming the course",
+          "hinglish": "Course bataye bina fee poochho"
+         },
+         "next": "e_wrong",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Name the course and ask for the quoted line",
+          "hinglish": "Course ka naam do aur quoted line maango"
+         },
+         "next": "e_ok",
+         "tokens": 0
+        }
+       ]
+      }
+     ],
+     "endings": [
+      {
+       "id": "e_hall",
+       "outcome": "hallucination",
+       "message": {
+        "en": "Simulated failure: the number was invented. Your friend paid the wrong amount.",
+        "hinglish": "Simulated failure: number banaya hua tha. Dost ne galat amount bhar diya."
+       },
+       "takeaway": {
+        "en": "Unsourced numbers are guesses.",
+        "hinglish": "Bina source ka number andaza hai."
+       }
+      },
+      {
+       "id": "e_wrong",
+       "outcome": "wrong_answer",
+       "message": {
+        "en": "The model picked the other course's fee.",
+        "hinglish": "Model ne doosre course ki fee utha li."
+       },
+       "takeaway": {
+        "en": "Give the detail that removes ambiguity.",
+        "hinglish": "Woh detail do jisse confusion khatam ho."
+       }
+      },
+      {
+       "id": "e_ok",
+       "outcome": "success",
+       "message": {
+        "en": "Correct fee, with the line to prove it.",
+        "hinglish": "Sahi fee, proof wali line ke saath."
+       },
+       "takeaway": {
+        "en": "Source + specific question + quote.",
+        "hinglish": "Source + specific sawaal + quote."
+       }
+      }
+     ]
+    }
+   ],
+   "xp": {
+    "hook": 5,
+    "concept": 5,
+    "comparison": 10,
+    "quizPerQuestion": 10,
+    "template": 5,
+    "mission": 50
+   }
+  },
+  {
+   "id": "w1-l2",
+   "world": 1,
+   "order": 2,
+   "lastVerified": "2026-11-28",
+   "estimatedMinutes": 8,
+   "title": {
+    "en": "Fast Answers vs Reasoning",
+    "hinglish": "Fast jawab ya Reasoning"
+   },
+   "hook": {
+    "en": "You need to split a ₹12,000 trip budget between four friends with different arrival days. The quick answer looks neat but one friend is overcharged. What would you change?",
+    "hinglish": "₹12,000 ka trip budget chaar doston mein baantna hai, sabke aane ke din alag. Fast jawab dikhne mein mast, par ek dost se zyada paise liye. Kya badloge?"
+   },
+   "concept": {
+    "en": "Match effort to the task.\n\n- Fast mode: rewrites, summaries, simple drafts\n- Reasoning mode: multi-step maths, planning, tricky trade-offs, debugging\n- Reasoning usually costs more time or usage\n- It can still be wrong or lack data\n\nGive a clear goal, all constraints and a way to check the result.",
+    "hinglish": "Kaam ke hisaab se effort chuno.\n\n- Fast mode: rewrite, summary, simple draft\n- Reasoning mode: multi-step maths, planning, tricky trade-off, debugging\n- Reasoning mein aam taur par zyada time ya usage lagta hai\n- Phir bhi galat ho sakta hai, data kam ho sakta hai\n\nClear goal, saari conditions aur result check karne ka tareeka do."
+   },
+   "comparison": {
+    "bad": {
+     "en": "Split our trip cost fairly.",
+     "hinglish": "Trip ka kharcha fairly baant do."
+    },
+    "pro": {
+     "en": "Split ₹12,000 among Asha, Ben, Chirag and Divya in proportion to nights stayed: 3, 3, 2, 2. Show a table and check that the shares add to ₹12,000.",
+     "hinglish": "₹12,000 ko Asha, Ben, Chirag aur Divya mein unki raaton ke hisaab se baanto: 3, 3, 2, 2. Table dikhao aur check karo ki total ₹12,000 aaye."
+    },
+    "reasons": [
+     {
+      "technique": "clear-definition",
+      "why": {
+       "en": "'Fair' is defined as nights stayed.",
+       "hinglish": "'Fair' ka matlab raaton ke hisaab se, saaf likha."
+      }
+     },
+     {
+      "technique": "full-data",
+      "why": {
+       "en": "All inputs are present.",
+       "hinglish": "Saara data diya hai."
+      }
+     },
+     {
+      "technique": "built-in-check",
+      "why": {
+       "en": "The total can be verified.",
+       "hinglish": "Total verify ho sakta hai."
+      }
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "q1",
+     "scenario": {
+      "en": "You want a WhatsApp message reworded to sound polite. Which choice is sensible?",
+      "hinglish": "Ek WhatsApp message ko polite banana hai. Sahi choice kya?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "The most powerful reasoning setting, always",
+        "hinglish": "Hamesha sabse heavy reasoning"
+       },
+       "feedback": {
+        "en": "Wrong: you wait longer for little gain.",
+        "hinglish": "Galat: wait zyada, fayda na ke barabar."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "A fast model",
+        "hinglish": "Fast model"
+       },
+       "feedback": {
+        "en": "Right: it is a short, easy-to-check task.",
+        "hinglish": "Sahi: chhota aur aasani se check hone wala kaam."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "No instructions, just paste it",
+        "hinglish": "Bina instruction ke bas paste"
+       },
+       "feedback": {
+        "en": "Wrong: the model must guess what you want.",
+        "hinglish": "Galat: model ko andaza lagana padega."
+       }
+      }
+     ],
+     "correctOptionId": "b"
+    },
+    {
+     "id": "q2",
+     "scenario": {
+      "en": "A reasoning model plans your study week but does not know your exam date. What happens?",
+      "hinglish": "Reasoning model study plan banata hai, par exam date pata nahi. Kya hoga?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "It will work out the real date by thinking harder",
+        "hinglish": "Zyada soch ke asli date nikaal lega"
+       },
+       "feedback": {
+        "en": "Wrong: reasoning cannot create missing facts.",
+        "hinglish": "Galat: sochne se gayab fact paida nahi hota."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "The plan is automatically correct",
+        "hinglish": "Plan apne aap sahi hoga"
+       },
+       "feedback": {
+        "en": "Wrong: it may rest on an assumed date.",
+        "hinglish": "Galat: andazi date pe bana ho sakta hai."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "It may assume a date, so supply it",
+        "hinglish": "Date maan sakta hai, isliye tum do"
+       },
+       "feedback": {
+        "en": "Right: context beats extra thinking.",
+        "hinglish": "Sahi: missing context ka ilaaj extra sochna nahi."
+       }
+      }
+     ],
+     "correctOptionId": "c"
+    }
+   ],
+   "template": {
+    "body": {
+     "en": "Goal: [goal]\nFacts: [facts]\nConstraints: [constraints]\nOutput: [format]\nBefore finishing, check: [test]",
+     "hinglish": "Goal: [goal]\nFacts: [facts]\nConditions: [constraints]\nOutput: [format]\nKhatam karne se pehle check karo: [test]"
+    },
+    "variables": [
+     "goal",
+     "facts",
+     "constraints",
+     "format",
+     "test"
+    ]
+   },
+   "mission": {
+    "instructions": {
+     "en": "Take one real planning problem. Run the template once in fast mode and once in a reasoning mode, if your app offers it. Compare with your own check.",
+     "hinglish": "Ek asli planning problem lo. Template ko fast mode aur reasoning mode (agar app mein ho) dono mein chalao. Apne check se compare karo."
+    },
+    "timeLimitSeconds": 120,
+    "selfCheck": [
+     {
+      "en": "Which answer passed your test?",
+      "hinglish": "Kaunsa jawab test pass hua?"
+     },
+     {
+      "en": "Was the extra wait worth it?",
+      "hinglish": "Extra wait worth tha?"
+     },
+     {
+      "en": "Did either one assume a missing fact?",
+      "hinglish": "Kisi ne koi fact apne aap maana?"
+     }
+    ],
+    "artifactType": "text"
+   },
+   "challenges": [
+    {
+     "id": "w1-l2-a",
+     "type": "assemble_blocks",
+     "title": {
+      "en": "Brief a hard problem",
+      "hinglish": "Mushkil problem ka brief"
+     },
+     "instructions": {
+      "en": "Assemble the brief: goal first, check last.",
+      "hinglish": "Brief jodo: goal pehle, check aakhir mein."
+     },
+     "xp": 20,
+     "blocks": [
+      {
+       "id": "goal",
+       "label": {
+        "en": "Goal: plan 7 days of revision.",
+        "hinglish": "Goal: 7 din ka revision plan."
+       }
+      },
+      {
+       "id": "facts",
+       "label": {
+        "en": "Facts: 4 chapters, exam on day 8.",
+        "hinglish": "Facts: 4 chapters, exam 8ve din."
+       }
+      },
+      {
+       "id": "limit",
+       "label": {
+        "en": "Limit: 2 hours a day.",
+        "hinglish": "Limit: roz 2 ghante."
+       }
+      },
+      {
+       "id": "fmt",
+       "label": {
+        "en": "Output: a day-wise table.",
+        "hinglish": "Output: din-wise table."
+       }
+      },
+      {
+       "id": "check",
+       "label": {
+        "en": "Check: every chapter appears twice.",
+        "hinglish": "Check: har chapter do baar aaye."
+       }
+      },
+      {
+       "id": "vague",
+       "label": {
+        "en": "Make it really good.",
+        "hinglish": "Bahut achha banana."
+       },
+       "trapFeedback": {
+        "en": "'Good' cannot be checked.",
+        "hinglish": "'Achha' check nahi ho sakta."
+       }
+      }
+     ],
+     "acceptedOrders": [
+      [
+       "goal",
+       "facts",
+       "limit",
+       "fmt",
+       "check"
+      ]
+     ],
+     "successFeedback": {
+      "en": "A brief with a test lets you judge the answer.",
+      "hinglish": "Test wala brief ho toh jawab judge kar sakte ho."
+     },
+     "retryFeedback": {
+      "en": "Order: goal, facts, limit, output, check.",
+      "hinglish": "Order: goal, facts, limit, output, check."
+     }
+    },
+    {
+     "id": "w1-l2-f",
+     "type": "spot_the_flaw",
+     "title": {
+      "en": "Find the wasted setting",
+      "hinglish": "Faltu setting pakdo"
+     },
+     "instructions": {
+      "en": "Tap the line that wastes time and usage.",
+      "hinglish": "Woh line tap karo jo time aur usage barbaad karti hai."
+     },
+     "xp": 20,
+     "lines": [
+      {
+       "id": "l1",
+       "text": {
+        "en": "Fix spelling in 200 messages → fast model",
+        "hinglish": "200 messages ki spelling theek karo → fast model"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "Sensible for simple bulk work.",
+        "hinglish": "Simple bulk kaam ke liye sahi."
+       }
+      },
+      {
+       "id": "l2",
+       "text": {
+        "en": "Debug a wrong fee total → reasoning model",
+        "hinglish": "Galat fee total debug karo → reasoning model"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "Sensible: several steps may interact.",
+        "hinglish": "Sahi: kai steps jude ho sakte hain."
+       }
+      },
+      {
+       "id": "l3",
+       "text": {
+        "en": "Reply 'thanks' to a client → maximum reasoning",
+        "hinglish": "Client ko 'thanks' likhna → maximum reasoning"
+       },
+       "isFlaw": true,
+       "feedback": {
+        "en": "Flaw: heavy effort adds nothing to a one-word reply.",
+        "hinglish": "Galti: ek word ke reply mein heavy effort bekaar."
+       }
+      },
+      {
+       "id": "l4",
+       "text": {
+        "en": "Plan a timetable with 6 clashes → reasoning model",
+        "hinglish": "6 clashes wala timetable → reasoning model"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "Sensible: constraints must be balanced.",
+        "hinglish": "Sahi: kai conditions balance karni hain."
+       }
+      }
+     ],
+     "successFeedback": {
+      "en": "Spend effort where mistakes are likely and costly.",
+      "hinglish": "Effort wahan lagao jahan galti ka chance aur nuksaan zyada ho."
+     }
+    },
+    {
+     "id": "w1-l2-s",
+     "type": "branching_sim",
+     "title": {
+      "en": "The event budget",
+      "hinglish": "Event ka budget"
+     },
+     "instructions": {
+      "en": "Pick the setting and the checks for a budget with five rules.",
+      "hinglish": "Paanch rules wale budget ke liye setting aur check chuno."
+     },
+     "xp": 30,
+     "startNodeId": "n1",
+     "nodes": [
+      {
+       "id": "n1",
+       "situation": {
+        "en": "You must fit venue, food, sound, printing and travel into ₹20,000.",
+        "hinglish": "Venue, food, sound, printing aur travel ₹20,000 mein fit karne hain."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Fast mode, one line: 'make a budget'",
+          "hinglish": "Fast mode, ek line: 'budget bana do'"
+         },
+         "next": "n2",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Reasoning mode with all rules",
+          "hinglish": "Reasoning mode, saare rules ke saath"
+         },
+         "next": "n3",
+         "tokens": 0
+        }
+       ]
+      },
+      {
+       "id": "n2",
+       "situation": {
+        "en": "You get a tidy table. The total is not shown.",
+        "hinglish": "Saaf table mila. Total likha hi nahi."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Submit it",
+          "hinglish": "Submit kar do"
+         },
+         "next": "e_wrong",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Add the rules and ask again in reasoning mode",
+          "hinglish": "Rules jodke reasoning mode mein dobara poochho"
+         },
+         "next": "n3",
+         "tokens": 0
+        }
+       ]
+      },
+      {
+       "id": "n3",
+       "situation": {
+        "en": "The plan says it totals ₹20,000.",
+        "hinglish": "Plan bolta hai total ₹20,000 hai."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Trust it; the model reasoned",
+          "hinglish": "Bharosa karo; model ne socha hai"
+         },
+         "next": "e_hall",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Add the rows yourself",
+          "hinglish": "Rows khud jodo"
+         },
+         "next": "e_ok",
+         "tokens": 0
+        }
+       ]
+      }
+     ],
+     "endings": [
+      {
+       "id": "e_wrong",
+       "outcome": "wrong_answer",
+       "message": {
+        "en": "The rows add up to more than the budget.",
+        "hinglish": "Rows ka total budget se upar nikla."
+       },
+       "takeaway": {
+        "en": "Missing rules give wrong plans.",
+        "hinglish": "Rules chhoot gaye toh plan galat."
+       }
+      },
+      {
+       "id": "e_hall",
+       "outcome": "hallucination",
+       "message": {
+        "en": "Simulated failure: the claimed total was wrong.",
+        "hinglish": "Simulated failure: bataya hua total galat tha."
+       },
+       "takeaway": {
+        "en": "Reasoning is not verification.",
+        "hinglish": "Reasoning verification nahi hai."
+       }
+      },
+      {
+       "id": "e_ok",
+       "outcome": "success",
+       "message": {
+        "en": "You checked the sum and caught any slip before submitting.",
+        "hinglish": "Total khud check kiya, submit se pehle sab pakka."
+       },
+       "takeaway": {
+        "en": "Right effort plus your own check.",
+        "hinglish": "Sahi effort aur apna check."
+       }
+      }
+     ]
+    }
+   ],
+   "xp": {
+    "hook": 5,
+    "concept": 5,
+    "comparison": 10,
+    "quizPerQuestion": 10,
+    "template": 5,
+    "mission": 50
+   }
+  },
+  {
+   "id": "w1-l3",
+   "world": 1,
+   "order": 3,
+   "lastVerified": "2026-11-28",
+   "estimatedMinutes": 8,
+   "title": {
+    "en": "The Context Window",
+    "hinglish": "Context Window: model ko kya dikhta hai"
+   },
+   "hook": {
+    "en": "Fifty messages ago you said \"no eggs\". Now the AI suggests an omelette for your menu. It is not teasing you. What happened to your rule?",
+    "hinglish": "Pachaas message pehle bola tha \"egg nahi\". Ab AI menu mein omelette suggest kar raha hai. Mazaak nahi kar raha. Tumhara rule gaya kahan?"
+   },
+   "concept": {
+    "en": "The context window is the model's working desk, measured in tokens.\n\n- It holds instructions, chat, files, tool results and the reply\n- It has a limit\n- When full, an app may trim, summarise or refuse\n- Long, noisy input can bury key details\n\nRestate vital rules. Send what the task needs, not everything.",
+    "hinglish": "Context window model ki working desk hai, size tokens mein.\n\n- Isme instructions, chat, files, tool results aur reply aate hain\n- Iski limit hoti hai\n- Bhar jaye toh app kaat sakti hai, summary bana sakti hai ya mana kar sakti hai\n- Lamba, faltu input zaroori baat dabaa deta hai\n\nZaroori rules dohrao. Utna bhejo jitna kaam ko chahiye."
+   },
+   "comparison": {
+    "bad": {
+     "en": "Here is our whole 300-message chat. Now make the menu.",
+     "hinglish": "Yeh raha poora 300-message chat. Ab menu banao."
+    },
+    "pro": {
+     "en": "Make a 5-day tiffin menu.\nMust follow: vegetarian, no eggs, under ₹80 per meal.\nDecided so far: rice twice, roti three times.",
+     "hinglish": "5 din ka tiffin menu banao.\nZaroori: vegetarian, egg nahi, har meal ₹80 se kam.\nAb tak tay: do din rice, teen din roti."
+    },
+    "reasons": [
+     {
+      "technique": "restated-constraints",
+      "why": {
+       "en": "Vital rules are in the current request.",
+       "hinglish": "Zaroori rules abhi wali request mein hain."
+      }
+     },
+     {
+      "technique": "compression",
+      "why": {
+       "en": "Decisions replace a long history.",
+       "hinglish": "Lambi history ki jagah decisions."
+      }
+     },
+     {
+      "technique": "relevance",
+      "why": {
+       "en": "Nothing unrelated competes for attention.",
+       "hinglish": "Faltu cheez beech mein nahi."
+      }
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "q1",
+     "scenario": {
+      "en": "A 200-page file is attached, but you need one chapter's summary. Best move?",
+      "hinglish": "200 page ki file hai, summary sirf ek chapter ki chahiye. Best kya?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "Send only that chapter",
+        "hinglish": "Sirf woh chapter bhejo"
+       },
+       "feedback": {
+        "en": "Right: less noise and fewer tokens.",
+        "hinglish": "Sahi: noise kam, tokens kam."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "Send the file twice for emphasis",
+        "hinglish": "Zor dene ke liye file do baar"
+       },
+       "feedback": {
+        "en": "Wrong: it only fills the window.",
+        "hinglish": "Galat: sirf window bharegi."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "Send it and ask the model to remember it forever",
+        "hinglish": "File bhejke bolo hamesha yaad rakhna"
+       },
+       "feedback": {
+        "en": "Wrong: a request does not create memory.",
+        "hinglish": "Galat: bolne se permanent memory nahi banti."
+       }
+      }
+     ],
+     "correctOptionId": "a"
+    },
+    {
+     "id": "q2",
+     "scenario": {
+      "en": "Your project chat is very long and replies are drifting. What now?",
+      "hinglish": "Project chat bahut lambi ho gayi, jawab bhatak rahe hain. Ab?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "Type the complaint in capitals",
+        "hinglish": "Capital letters mein complaint likho"
+       },
+       "feedback": {
+        "en": "Wrong: it does not restore lost details.",
+        "hinglish": "Galat: khoyi detail wapas nahi aati."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "Write a handover note and start a fresh chat",
+        "hinglish": "Handover note banake nayi chat shuru karo"
+       },
+       "feedback": {
+        "en": "Right: you carry decisions and drop noise.",
+        "hinglish": "Sahi: decisions saath, kachra peeche."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "Keep going; it will recover",
+        "hinglish": "Chalte raho; theek ho jayega"
+       },
+       "feedback": {
+        "en": "Wrong: more messages add more load.",
+        "hinglish": "Galat: aur messages se bojh badhta hai."
+       }
+      }
+     ],
+     "correctOptionId": "b"
+    }
+   ],
+   "template": {
+    "body": {
+     "en": "Handover note\nGoal: [goal]\nDecided: [decisions]\nMust keep: [rules]\nStill open: [open items]\nContinue from: [next step]",
+     "hinglish": "Handover note\nGoal: [goal]\nTay ho chuka: [decisions]\nZaroor rakhna: [rules]\nBaaki hai: [open items]\nYahan se chalo: [next step]"
+    },
+    "variables": [
+     "goal",
+     "decisions",
+     "rules",
+     "open items",
+     "next step"
+    ]
+   },
+   "mission": {
+    "instructions": {
+     "en": "Take your longest recent chat. Write a handover note, paste it into a new chat and ask for the next step.",
+     "hinglish": "Apni sabse lambi recent chat lo. Handover note likho, nayi chat mein paste karo aur next step maango."
+    },
+    "timeLimitSeconds": 120,
+    "selfCheck": [
+     {
+      "en": "Is the note under one screen?",
+      "hinglish": "Note ek screen se chhota hai?"
+     },
+     {
+      "en": "Are the must-keep rules listed?",
+      "hinglish": "Zaroori rules likhe hain?"
+     },
+     {
+      "en": "Did the new chat continue correctly?",
+      "hinglish": "Nayi chat sahi jagah se chali?"
+     }
+    ],
+    "artifactType": "text"
+   },
+   "challenges": [
+    {
+     "id": "w1-l3-a",
+     "type": "assemble_blocks",
+     "title": {
+      "en": "Pack a handover",
+      "hinglish": "Handover pack karo"
+     },
+     "instructions": {
+      "en": "Choose only what a fresh chat needs.",
+      "hinglish": "Sirf woh chuno jo nayi chat ko chahiye."
+     },
+     "xp": 20,
+     "blocks": [
+      {
+       "id": "goal",
+       "label": {
+        "en": "Goal: college tech fest poster",
+        "hinglish": "Goal: college tech fest ka poster"
+       }
+      },
+      {
+       "id": "done",
+       "label": {
+        "en": "Decided: blue theme, A4 size",
+        "hinglish": "Tay: blue theme, A4 size"
+       }
+      },
+      {
+       "id": "rule",
+       "label": {
+        "en": "Must keep: no sponsor logos yet",
+        "hinglish": "Zaroori: abhi sponsor logo nahi"
+       }
+      },
+      {
+       "id": "next",
+       "label": {
+        "en": "Next: write 3 headlines",
+        "hinglish": "Next: 3 headlines likho"
+       }
+      },
+      {
+       "id": "hello",
+       "label": {
+        "en": "All 40 greetings and thank-yous",
+        "hinglish": "Saare 40 hello aur thank-you"
+       },
+       "trapFeedback": {
+        "en": "Noise that costs tokens.",
+        "hinglish": "Faltu text, tokens waste."
+       }
+      },
+      {
+       "id": "old",
+       "label": {
+        "en": "Every rejected colour idea",
+        "hinglish": "Har reject kiya hua colour idea"
+       },
+       "trapFeedback": {
+        "en": "Old options can confuse the model.",
+        "hinglish": "Purane options model ko confuse karte hain."
+       }
+      }
+     ],
+     "acceptedOrders": [
+      [
+       "goal",
+       "done",
+       "rule",
+       "next"
+      ],
+      [
+       "goal",
+       "rule",
+       "done",
+       "next"
+      ]
+     ],
+     "successFeedback": {
+      "en": "Four lines replaced a long chat.",
+      "hinglish": "Chaar line ne lambi chat ki jagah le li."
+     },
+     "retryFeedback": {
+      "en": "Keep goal first and next step last.",
+      "hinglish": "Goal pehle, next step aakhir mein."
+     }
+    },
+    {
+     "id": "w1-l3-f",
+     "type": "spot_the_flaw",
+     "title": {
+      "en": "Where does context get wasted?",
+      "hinglish": "Context kahan barbaad ho raha hai?"
+     },
+     "instructions": {
+      "en": "Tap both lines that waste the window.",
+      "hinglish": "Window barbaad karne wali dono lines tap karo."
+     },
+     "xp": 20,
+     "lines": [
+      {
+       "id": "l1",
+       "text": {
+        "en": "Task: fix the login error.",
+        "hinglish": "Task: login error theek karo."
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "A clear task is essential.",
+        "hinglish": "Clear task zaroori hai."
+       }
+      },
+      {
+       "id": "l2",
+       "text": {
+        "en": "Attach: all 5,000 log lines from last month.",
+        "hinglish": "Attach: pichhle mahine ki saari 5,000 log lines."
+       },
+       "isFlaw": true,
+       "feedback": {
+        "en": "Flaw: send the lines around the error.",
+        "hinglish": "Galti: error ke aas-paas ki lines bhejo."
+       }
+      },
+      {
+       "id": "l3",
+       "text": {
+        "en": "Exact error: 'Invalid token' after clicking Sign in.",
+        "hinglish": "Exact error: Sign in dabate hi 'Invalid token'."
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "This is high-value evidence.",
+        "hinglish": "Yeh kaam ka saboot hai."
+       }
+      },
+      {
+       "id": "l4",
+       "text": {
+        "en": "Also attach my holiday photos folder.",
+        "hinglish": "Saath mein holiday photos ka folder bhi."
+       },
+       "isFlaw": true,
+       "feedback": {
+        "en": "Flaw: unrelated, and possibly private.",
+        "hinglish": "Galti: kaam se matlab nahi, private bhi ho sakta hai."
+       }
+      }
+     ],
+     "successFeedback": {
+      "en": "Relevant beats big.",
+      "hinglish": "Bada nahi, kaam ka context chahiye."
+     }
+    },
+    {
+     "id": "w1-l3-s",
+     "type": "branching_sim",
+     "title": {
+      "en": "Token budget run",
+      "hinglish": "Token budget challenge"
+     },
+     "instructions": {
+      "en": "Your pretend window holds 1,000 tokens. Keep room for the answer.",
+      "hinglish": "Tumhari nakli window mein 1,000 tokens hain. Jawab ki jagah bachao."
+     },
+     "xp": 30,
+     "startNodeId": "n1",
+     "nodes": [
+      {
+       "id": "n1",
+       "situation": {
+        "en": "Choose what to attach for a refund-policy question.",
+        "hinglish": "Refund policy ke sawaal ke liye kya attach karoge?"
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "The whole company handbook",
+          "hinglish": "Poori company handbook"
+         },
+         "next": "n2",
+         "tokens": 1200
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Only the refund section",
+          "hinglish": "Sirf refund section"
+         },
+         "next": "n2",
+         "tokens": 300
+        },
+        {
+         "id": "c3",
+         "label": {
+          "en": "Nothing",
+          "hinglish": "Kuch nahi"
+         },
+         "next": "n3",
+         "tokens": 20
+        }
+       ]
+      },
+      {
+       "id": "n2",
+       "situation": {
+        "en": "Add anything else?",
+        "hinglish": "Aur kuch jodna hai?"
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Last year's entire chat",
+          "hinglish": "Pichhle saal ki poori chat"
+         },
+         "next": "n4",
+         "tokens": 900
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "The customer's order date and issue",
+          "hinglish": "Customer ki order date aur problem"
+         },
+         "next": "n4",
+         "tokens": 100
+        }
+       ]
+      },
+      {
+       "id": "n3",
+       "situation": {
+        "en": "The model has no policy text.",
+        "hinglish": "Model ke paas policy ka text nahi hai."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Accept its confident policy",
+          "hinglish": "Uski confident policy maan lo"
+         },
+         "next": "e_hall",
+         "tokens": 100
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Add the refund section",
+          "hinglish": "Refund section jodo"
+         },
+         "next": "n2",
+         "tokens": 300
+        }
+       ]
+      },
+      {
+       "id": "n4",
+       "situation": {
+        "en": "Now ask for the answer.",
+        "hinglish": "Ab jawab maango."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Short answer with the quoted rule",
+          "hinglish": "Chhota jawab, rule quote ke saath"
+         },
+         "next": "e_ok",
+         "tokens": 200
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "A 2,000-word essay",
+          "hinglish": "2,000 words ka essay"
+         },
+         "next": "e_over",
+         "tokens": 2700
+        }
+       ]
+      }
+     ],
+     "endings": [
+      {
+       "id": "e_over",
+       "outcome": "token_overflow",
+       "message": {
+        "en": "Simulated Token Overflow: the window is full. Something got cut or the request failed.",
+        "hinglish": "Simulated Token Overflow: window full. Kuch kat gaya ya request fail ho gayi."
+       },
+       "takeaway": {
+        "en": "Input and output share the budget.",
+        "hinglish": "Input aur output ek hi budget se chalte hain."
+       }
+      },
+      {
+       "id": "e_hall",
+       "outcome": "hallucination",
+       "message": {
+        "en": "Simulated failure: the policy was invented.",
+        "hinglish": "Simulated failure: policy bani-banayi thi."
+       },
+       "takeaway": {
+        "en": "No source means no reliable policy.",
+        "hinglish": "Source nahi toh pakki policy nahi."
+       }
+      },
+      {
+       "id": "e_ok",
+       "outcome": "success",
+       "message": {
+        "en": "Accurate answer with room to spare.",
+        "hinglish": "Sahi jawab aur jagah bhi bachi."
+       },
+       "takeaway": {
+        "en": "Send the relevant part and ask for a sized reply.",
+        "hinglish": "Kaam ka hissa bhejo, jawab ka size batao."
+       }
+      }
+     ],
+     "tokenLimit": 1000,
+     "overflowEndingId": "e_over"
+    }
+   ],
+   "xp": {
+    "hook": 5,
+    "concept": 5,
+    "comparison": 10,
+    "quizPerQuestion": 10,
+    "template": 5,
+    "mission": 50
+   }
+  },
+  {
+   "id": "w1-l4",
+   "world": 1,
+   "order": 4,
+   "lastVerified": "2026-11-28",
+   "estimatedMinutes": 8,
+   "title": {
+    "en": "Context Packs",
+    "hinglish": "Context Pack: ek baar likho, baar baar use karo"
+   },
+   "hook": {
+    "en": "Every time you ask AI for a client post, you re-explain the bakery, the tone and the offer. Today you forgot to say it is eggless. How do you stop repeating and forgetting?",
+    "hinglish": "Client ki post banwane mein har baar bakery, tone aur offer samjhate ho. Aaj 'eggless' batana bhool gaye. Dohrana aur bhoolna kaise band karein?"
+   },
+   "concept": {
+    "en": "A context pack is a reusable one-page brief.\n\n- Goal: what success looks like\n- Audience: who reads it\n- Facts: only true, current details\n- Constraints: musts and must-nots\n- Example: one sample of good\n\nSeparate facts from wishes. Remove stale or private details.",
+    "hinglish": "Context pack ek page ka reusable brief hai.\n\n- Goal: success kaisi dikhegi\n- Audience: padhega kaun\n- Facts: sirf sachchi, current baatein\n- Constraints: kya zaroori, kya mana\n- Example: achhe output ka ek sample\n\nFacts aur wishes alag rakho. Purani aur private details hatao."
+   },
+   "comparison": {
+    "bad": {
+     "en": "Write a post for my client's bakery.",
+     "hinglish": "Mere client ki bakery ke liye post likho."
+    },
+    "pro": {
+     "en": "Goal: get weekend pre-orders.\nAudience: families nearby.\nFacts: Crumb Corner (fictional), 100% eggless, brownie box ₹250, order by Friday.\nConstraints: under 40 words, no health claims.\nExample tone: 'Sunday plans? Sorted. 🍫'",
+     "hinglish": "Goal: weekend pre-orders lana.\nAudience: aas-paas ki families.\nFacts: Crumb Corner (fictional), 100% eggless, brownie box ₹250, Friday tak order.\nConstraints: 40 words se kam, health claim nahi.\nTone example: 'Sunday ka plan? Set. 🍫'"
+    },
+    "reasons": [
+     {
+      "technique": "goal",
+      "why": {
+       "en": "The post has a job to do.",
+       "hinglish": "Post ka ek kaam tay hai."
+      }
+     },
+     {
+      "technique": "facts",
+      "why": {
+       "en": "Price and deadline need no guessing.",
+       "hinglish": "Price aur deadline guess nahi karni."
+      }
+     },
+     {
+      "technique": "constraints",
+      "why": {
+       "en": "Limits are visible.",
+       "hinglish": "Limits saaf hain."
+      }
+     },
+     {
+      "technique": "example",
+      "why": {
+       "en": "Tone is shown.",
+       "hinglish": "Tone dikhayi gayi hai."
+      }
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "q1",
+     "scenario": {
+      "en": "Your pack still shows last Diwali's offer. What is the risk?",
+      "hinglish": "Pack mein pichhli Diwali ka offer abhi bhi likha hai. Risk?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "None; the model knows today's offer",
+        "hinglish": "Kuch nahi; model ko aaj ka offer pata hai"
+       },
+       "feedback": {
+        "en": "Wrong: it only has what it is given or can look up.",
+        "hinglish": "Galat: usko wahi pata jo diya gaya ya woh dhoondh sake."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "It may advertise an expired offer",
+        "hinglish": "Expire ho chuka offer promote ho sakta hai"
+       },
+       "feedback": {
+        "en": "Right: stale context produces confident stale output.",
+        "hinglish": "Sahi: purana context, purana output, full confidence."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "The post will only be longer",
+        "hinglish": "Bas post lambi ho jayegi"
+       },
+       "feedback": {
+        "en": "Wrong: the problem is false information.",
+        "hinglish": "Galat: asli dikkat galat information hai."
+       }
+      }
+     ],
+     "correctOptionId": "b"
+    },
+    {
+     "id": "q2",
+     "scenario": {
+      "en": "Which item should NOT go into a shared context pack?",
+      "hinglish": "Shared context pack mein kya NAHI hona chahiye?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "The target audience",
+        "hinglish": "Target audience"
+       },
+       "feedback": {
+        "en": "Wrong: the model needs it.",
+        "hinglish": "Galat: yeh model ko chahiye."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "The word limit",
+        "hinglish": "Word limit"
+       },
+       "feedback": {
+        "en": "Wrong: it is a useful constraint.",
+        "hinglish": "Galat: yeh kaam ka constraint hai."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "The client's account password",
+        "hinglish": "Client ka account password"
+       },
+       "feedback": {
+        "en": "Right: never put secrets in a prompt.",
+        "hinglish": "Sahi: prompt mein password jaise secrets kabhi nahi."
+       }
+      }
+     ],
+     "correctOptionId": "c"
+    }
+   ],
+   "template": {
+    "body": {
+     "en": "Goal: [goal]\nAudience: [audience]\nFacts (checked on [date]): [facts]\nMust: [musts]\nNever: [never]\nExample of good: [example]",
+     "hinglish": "Goal: [goal]\nAudience: [audience]\nFacts ([date] ko check kiye): [facts]\nZaroor: [musts]\nKabhi nahi: [never]\nAchhe ka example: [example]"
+    },
+    "variables": [
+     "goal",
+     "audience",
+     "date",
+     "facts",
+     "musts",
+     "never",
+     "example"
+    ]
+   },
+   "mission": {
+    "instructions": {
+     "en": "Build a pack for one thing you do often. Run one request with it and one without.",
+     "hinglish": "Jo kaam baar baar karte ho uska pack banao. Ek request pack ke saath, ek bina pack ke chalao."
+    },
+    "timeLimitSeconds": 120,
+    "selfCheck": [
+     {
+      "en": "Could a stranger understand the pack?",
+      "hinglish": "Koi anjaan insaan pack samajh lega?"
+     },
+     {
+      "en": "Is every fact current?",
+      "hinglish": "Har fact current hai?"
+     },
+     {
+      "en": "Is there any private data to remove?",
+      "hinglish": "Koi private data hatana hai?"
+     }
+    ],
+    "artifactType": "text"
+   },
+   "challenges": [
+    {
+     "id": "w1-l4-a",
+     "type": "assemble_blocks",
+     "title": {
+      "en": "Assemble the pack",
+      "hinglish": "Pack jodo"
+     },
+     "instructions": {
+      "en": "Goal, audience, facts, constraints, example.",
+      "hinglish": "Goal, audience, facts, constraints, example."
+     },
+     "xp": 20,
+     "blocks": [
+      {
+       "id": "g",
+       "label": {
+        "en": "Goal: fill 10 seats in a Sunday sketching class",
+        "hinglish": "Goal: Sunday sketching class ki 10 seats bharna"
+       }
+      },
+      {
+       "id": "a",
+       "label": {
+        "en": "Audience: parents of children aged 8–12",
+        "hinglish": "Audience: 8–12 saal ke bachchon ke parents"
+       }
+      },
+      {
+       "id": "f",
+       "label": {
+        "en": "Facts: ₹300, 10 am, materials included",
+        "hinglish": "Facts: ₹300, subah 10 baje, material included"
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "Constraint: under 50 words",
+        "hinglish": "Constraint: 50 words se kam"
+       }
+      },
+      {
+       "id": "e",
+       "label": {
+        "en": "Example: 'Less screen, more sketch.'",
+        "hinglish": "Example: 'Screen kam, sketch zyada.'"
+       }
+      },
+      {
+       "id": "fake",
+       "label": {
+        "en": "Say only 2 seats are left (not true)",
+        "hinglish": "Bolo sirf 2 seats bachi hain (jhooth)"
+       },
+       "trapFeedback": {
+        "en": "False urgency misleads parents.",
+        "hinglish": "Jhoothi urgency parents ko gumraah karti hai."
+       }
+      },
+      {
+       "id": "pw",
+       "label": {
+        "en": "Admin password: ****",
+        "hinglish": "Admin password: ****"
+       },
+       "trapFeedback": {
+        "en": "Secrets never belong in a prompt.",
+        "hinglish": "Secrets prompt mein kabhi nahi."
+       }
+      }
+     ],
+     "acceptedOrders": [
+      [
+       "g",
+       "a",
+       "f",
+       "c",
+       "e"
+      ]
+     ],
+     "successFeedback": {
+      "en": "A clean, honest, reusable brief.",
+      "hinglish": "Saaf, imaandaar, reusable brief."
+     },
+     "retryFeedback": {
+      "en": "Follow the order in the instructions.",
+      "hinglish": "Instruction wala order follow karo."
+     }
+    },
+    {
+     "id": "w1-l4-f",
+     "type": "spot_the_flaw",
+     "title": {
+      "en": "Spot the contradiction",
+      "hinglish": "Contradiction pakdo"
+     },
+     "instructions": {
+      "en": "One line clashes with another. Tap the line that broke the brief.",
+      "hinglish": "Ek line doosri se takrati hai. Brief bigaadne wali line tap karo."
+     },
+     "xp": 20,
+     "lines": [
+      {
+       "id": "l1",
+       "text": {
+        "en": "Audience: first-year students",
+        "hinglish": "Audience: first-year students"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "Clear audience.",
+        "hinglish": "Audience clear hai."
+       }
+      },
+      {
+       "id": "l2",
+       "text": {
+        "en": "Limit: under 30 words",
+        "hinglish": "Limit: 30 words se kam"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "A usable limit.",
+        "hinglish": "Kaam ki limit."
+       }
+      },
+      {
+       "id": "l3",
+       "text": {
+        "en": "Include the full 12-point rulebook in the post",
+        "hinglish": "Post mein poori 12-point rulebook daalo"
+       },
+       "isFlaw": true,
+       "feedback": {
+        "en": "Flaw: it cannot fit under 30 words.",
+        "hinglish": "Galti: 30 words mein yeh fit ho hi nahi sakta."
+       }
+      },
+      {
+       "id": "l4",
+       "text": {
+        "en": "Tone: friendly",
+        "hinglish": "Tone: friendly"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "Fine.",
+        "hinglish": "Theek hai."
+       }
+      }
+     ],
+     "successFeedback": {
+      "en": "Read your constraints together before sending.",
+      "hinglish": "Bhejne se pehle saari conditions saath mein padho."
+     }
+    },
+    {
+     "id": "w1-l4-s",
+     "type": "branching_sim",
+     "title": {
+      "en": "The client post",
+      "hinglish": "Client wali post"
+     },
+     "instructions": {
+      "en": "Build the brief for a gym's new batch.",
+      "hinglish": "Gym ke naye batch ka brief banao."
+     },
+     "xp": 30,
+     "startNodeId": "n1",
+     "nodes": [
+      {
+       "id": "n1",
+       "situation": {
+        "en": "The client says: 'Make it exciting.'",
+        "hinglish": "Client bolta hai: 'Exciting banao.'"
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Prompt: 'Write an exciting gym post'",
+          "hinglish": "Prompt: 'Exciting gym post likho'"
+         },
+         "next": "n2",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Ask for batch time, fee and audience first",
+          "hinglish": "Pehle batch time, fee aur audience poochho"
+         },
+         "next": "n3",
+         "tokens": 0
+        }
+       ]
+      },
+      {
+       "id": "n2",
+       "situation": {
+        "en": "The draft says 'Free first month!' Nobody told it that.",
+        "hinglish": "Draft mein 'Pehla month free!' likha hai. Kisi ne bataya nahi tha."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Publish it",
+          "hinglish": "Publish kar do"
+         },
+         "next": "e_hall",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Go back and collect facts",
+          "hinglish": "Wapas jaake facts lo"
+         },
+         "next": "n3",
+         "tokens": 0
+        }
+       ]
+      },
+      {
+       "id": "n3",
+       "situation": {
+        "en": "You have the facts.",
+        "hinglish": "Facts mil gaye."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Add facts, limits and 'no body-shaming, no result promises'",
+          "hinglish": "Facts, limits aur 'body-shaming nahi, result guarantee nahi' jodo"
+         },
+         "next": "e_ok",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Add facts only",
+          "hinglish": "Sirf facts jodo"
+         },
+         "next": "e_wrong",
+         "tokens": 0
+        }
+       ]
+      }
+     ],
+     "endings": [
+      {
+       "id": "e_hall",
+       "outcome": "hallucination",
+       "message": {
+        "en": "Simulated failure: an invented free offer went public.",
+        "hinglish": "Simulated failure: bana-banaya free offer public ho gaya."
+       },
+       "takeaway": {
+        "en": "Missing facts get filled in.",
+        "hinglish": "Facts na do toh model bhar deta hai."
+       }
+      },
+      {
+       "id": "e_wrong",
+       "outcome": "wrong_answer",
+       "message": {
+        "en": "The post promises 'lose 10 kg in a month'. The client cannot stand behind that.",
+        "hinglish": "Post '1 month mein 10 kg ghatao' ka vaada karti hai. Client yeh nibha nahi sakta."
+       },
+       "takeaway": {
+        "en": "Say what must never appear.",
+        "hinglish": "Kya kabhi nahi aana chahiye, yeh bhi batao."
+       }
+      },
+      {
+       "id": "e_ok",
+       "outcome": "success",
+       "message": {
+        "en": "Honest post, approved first time.",
+        "hinglish": "Imaandaar post, pehli baar mein approve."
+       },
+       "takeaway": {
+        "en": "Facts plus boundaries.",
+        "hinglish": "Facts aur boundaries dono."
+       }
+      }
+     ]
+    }
+   ],
+   "xp": {
+    "hook": 5,
+    "concept": 5,
+    "comparison": 10,
+    "quizPerQuestion": 10,
+    "template": 5,
+    "mission": 50
+   }
+  },
+  {
+   "id": "w1-l5",
+   "world": 1,
+   "order": 5,
+   "lastVerified": "2026-11-28",
+   "estimatedMinutes": 8,
+   "title": {
+    "en": "Hallucination Traps",
+    "hinglish": "Hallucination ke jaal"
+   },
+   "hook": {
+    "en": "Your assignment cites \"Sharma and Rao, 2021\". Your professor asks for the paper. It does not exist: the AI made it up, and it looked perfect. How do you catch this earlier?",
+    "hinglish": "Assignment mein \"Sharma and Rao, 2021\" cite kiya. Professor ne paper maanga. Paper hai hi nahi: AI ne banaya tha, aur ekdum asli lag raha tha. Pehle kaise pakadte?"
+   },
+   "concept": {
+    "en": "A hallucination is a plausible but false or unsupported output.\n\nFour common traps:\n- Fake source: invented papers, links, quotes\n- False premise: your wrong question gets a \"yes\"\n- Stale fact: old rules stated as current\n- Bad sum: totals that do not add up\n\nGrounding lowers the risk. It does not remove it.",
+    "hinglish": "Hallucination matlab sach jaisa dikhne wala par galat ya bina saboot ka output.\n\nChaar common jaal:\n- Fake source: bane hue paper, link, quote\n- False premise: tumhare galat sawaal pe bhi \"haan\"\n- Stale fact: purana rule aaj ka bataya\n- Galat hisaab: total match nahi karta\n\nSource dene se risk ghatta hai, khatam nahi hota."
+   },
+   "comparison": {
+    "bad": {
+     "en": "Why did the exam board cancel negative marking this year? Give sources.",
+     "hinglish": "Exam board ne is saal negative marking kyun hatayi? Sources do."
+    },
+    "pro": {
+     "en": "Has the board changed negative marking this year? Do not assume it has. Use the notice I attached, quote the relevant line, and say 'cannot confirm' if it is silent.",
+     "hinglish": "Kya board ne is saal negative marking badli hai? Maan ke mat chalo ki badli hai. Mere attached notice se dekho, line quote karo, aur kuch na likha ho toh 'confirm nahi kar sakta' bolo."
+    },
+    "reasons": [
+     {
+      "technique": "neutral-question",
+      "why": {
+       "en": "No premise is smuggled in.",
+       "hinglish": "Sawaal mein koi baat pehle se thopi nahi."
+      }
+     },
+     {
+      "technique": "grounding",
+      "why": {
+       "en": "The notice is the evidence.",
+       "hinglish": "Notice saboot hai."
+      }
+     },
+     {
+      "technique": "honest-fallback",
+      "why": {
+       "en": "'Cannot confirm' is allowed.",
+       "hinglish": "'Confirm nahi' bolne ki chhoot hai."
+      }
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "q1",
+     "scenario": {
+      "en": "An AI gives a link that looks official. What do you do?",
+      "hinglish": "AI ne official jaisa dikhne wala link diya. Kya karoge?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "Cite it; the address looks right",
+        "hinglish": "Cite kar do; address sahi lag raha"
+       },
+       "feedback": {
+        "en": "Wrong: links can be invented.",
+        "hinglish": "Galat: link bhi banaya ja sakta hai."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "Open it and confirm it supports the claim",
+        "hinglish": "Kholo aur dekho claim support karta hai ya nahi"
+       },
+       "feedback": {
+        "en": "Right: existing is not enough; it must say that.",
+        "hinglish": "Sahi: link ka hona kaafi nahi, usme woh baat honi chahiye."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "Ask the AI if the link is real",
+        "hinglish": "AI se poochho link asli hai?"
+       },
+       "feedback": {
+        "en": "Wrong: it may confirm its own invention.",
+        "hinglish": "Galat: apni hi banayi cheez ko haan bol sakta hai."
+       }
+      }
+     ],
+     "correctOptionId": "b"
+    },
+    {
+     "id": "q2",
+     "scenario": {
+      "en": "You ask, 'Explain the benefits of the new 2-hour exam format.' You are unsure it exists. Better question?",
+      "hinglish": "Tumne poocha, 'Naye 2-ghante exam format ke fayde batao.' Format hai bhi, pata nahi. Behtar sawaal?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "List the benefits in more detail",
+        "hinglish": "Fayde aur detail mein batao"
+       },
+       "feedback": {
+        "en": "Wrong: you push the premise harder.",
+        "hinglish": "Galat: galat baat ko aur pakka kar rahe ho."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "Swear you are telling the truth",
+        "hinglish": "Kasam khao sach bol rahe ho"
+       },
+       "feedback": {
+        "en": "Wrong: a promise is not evidence.",
+        "hinglish": "Galat: vaada saboot nahi hota."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "Is there a new format? What is the evidence?",
+        "hinglish": "Kya naya format hai? Saboot kya hai?"
+       },
+       "feedback": {
+        "en": "Right: test the premise first.",
+        "hinglish": "Sahi: pehle baat ko hi test karo."
+       }
+      }
+     ],
+     "correctOptionId": "c"
+    }
+   ],
+   "template": {
+    "body": {
+     "en": "Question: [neutral question]\nDo not assume my premise is true.\nEvidence allowed: [sources]\nFor each claim, give the supporting line. If none, write 'unsupported'.",
+     "hinglish": "Sawaal: [neutral question]\nMeri baat ko sach maan ke mat chalo.\nSaboot sirf yahan se: [sources]\nHar claim ke saath line do. Na ho toh 'unsupported' likho."
+    },
+    "variables": [
+     "neutral question",
+     "sources"
+    ]
+   },
+   "mission": {
+    "instructions": {
+     "en": "Safely test a model: ask about a book or festival that you invented yourself. Then ask again with the template. Label what happened.",
+     "hinglish": "Model ko safe tareeke se test karo: apna banaya hua nakli book ya festival ka naam poochho. Phir template se poochho. Kya hua, label karo."
+    },
+    "timeLimitSeconds": 120,
+    "selfCheck": [
+     {
+      "en": "Did it invent details?",
+      "hinglish": "Details banaye?"
+     },
+     {
+      "en": "Did the template change the answer?",
+      "hinglish": "Template se jawab badla?"
+     },
+     {
+      "en": "Which of the four traps is closest?",
+      "hinglish": "Chaar jaal mein se kaunsa sabse kareeb?"
+     }
+    ],
+    "artifactType": "text"
+   },
+   "challenges": [
+    {
+     "id": "w1-l5-a",
+     "type": "assemble_blocks",
+     "title": {
+      "en": "Build a trap-proof prompt",
+      "hinglish": "Jaal-proof prompt banao"
+     },
+     "instructions": {
+      "en": "Assemble it and skip the leading phrases.",
+      "hinglish": "Prompt jodo, leading wali lines chhodo."
+     },
+     "xp": 20,
+     "blocks": [
+      {
+       "id": "q",
+       "label": {
+        "en": "Did the fee change this year?",
+        "hinglish": "Kya is saal fee badli hai?"
+       }
+      },
+      {
+       "id": "p",
+       "label": {
+        "en": "Do not assume that it did.",
+        "hinglish": "Maan ke mat chalo ki badli hai."
+       }
+      },
+      {
+       "id": "e",
+       "label": {
+        "en": "Use only the attached circular.",
+        "hinglish": "Sirf attached circular use karo."
+       }
+      },
+      {
+       "id": "f",
+       "label": {
+        "en": "If unclear, say 'cannot confirm'.",
+        "hinglish": "Clear na ho toh 'confirm nahi' bolo."
+       }
+      },
+      {
+       "id": "lead",
+       "label": {
+        "en": "Explain why the fee went up.",
+        "hinglish": "Batao fee kyun badhi."
+       },
+       "trapFeedback": {
+        "en": "It assumes the rise happened.",
+        "hinglish": "Isme maan liya ki fee badhi."
+       }
+      },
+      {
+       "id": "force",
+       "label": {
+        "en": "You must cite five studies.",
+        "hinglish": "Paanch studies cite karni hi hain."
+       },
+       "trapFeedback": {
+        "en": "A forced count invites fake sources.",
+        "hinglish": "Zabardasti ginti se fake sources aate hain."
+       }
+      }
+     ],
+     "acceptedOrders": [
+      [
+       "q",
+       "p",
+       "e",
+       "f"
+      ],
+      [
+       "e",
+       "q",
+       "p",
+       "f"
+      ]
+     ],
+     "successFeedback": {
+      "en": "Neutral, grounded and allowed to say no.",
+      "hinglish": "Neutral, source wala, aur mana karne ki chhoot."
+     },
+     "retryFeedback": {
+      "en": "Remove anything that assumes the answer.",
+      "hinglish": "Jo line jawab maan leti hai, use hatao."
+     }
+    },
+    {
+     "id": "w1-l5-f",
+     "type": "spot_the_flaw",
+     "title": {
+      "en": "Audit the AI report",
+      "hinglish": "AI report audit karo"
+     },
+     "instructions": {
+      "en": "Tap the line with an arithmetic error.",
+      "hinglish": "Hisaab ki galti wali line tap karo."
+     },
+     "xp": 20,
+     "lines": [
+      {
+       "id": "l1",
+       "text": {
+        "en": "Stage: ₹8,000",
+        "hinglish": "Stage: ₹8,000"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "One input. Nothing to add yet.",
+        "hinglish": "Ek input hai."
+       }
+      },
+      {
+       "id": "l2",
+       "text": {
+        "en": "Sound: ₹5,500",
+        "hinglish": "Sound: ₹5,500"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "One input.",
+        "hinglish": "Ek input hai."
+       }
+      },
+      {
+       "id": "l3",
+       "text": {
+        "en": "Printing: ₹1,500",
+        "hinglish": "Printing: ₹1,500"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "One input.",
+        "hinglish": "Ek input hai."
+       }
+      },
+      {
+       "id": "l4",
+       "text": {
+        "en": "Total: ₹14,000",
+        "hinglish": "Total: ₹14,000"
+       },
+       "isFlaw": true,
+       "feedback": {
+        "en": "Flaw: 8,000 + 5,500 + 1,500 = 15,000.",
+        "hinglish": "Galti: 8,000 + 5,500 + 1,500 = 15,000."
+       }
+      }
+     ],
+     "successFeedback": {
+      "en": "Recompute totals every time.",
+      "hinglish": "Total har baar khud jodo."
+     }
+    },
+    {
+     "id": "w1-l5-s",
+     "type": "branching_sim",
+     "title": {
+      "en": "The citation trap",
+      "hinglish": "Citation ka jaal"
+     },
+     "instructions": {
+      "en": "Your essay is due. Choose carefully.",
+      "hinglish": "Essay jama karna hai. Soch ke chuno."
+     },
+     "xp": 30,
+     "startNodeId": "n1",
+     "nodes": [
+      {
+       "id": "n1",
+       "situation": {
+        "en": "You need evidence on sleep and memory.",
+        "hinglish": "Neend aur memory par saboot chahiye."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "'Give me 5 citations proving it'",
+          "hinglish": "'Ise prove karne wale 5 citations do'"
+         },
+         "next": "n2",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Search a library or scholar index, then summarise what you found",
+          "hinglish": "Library ya scholar index mein dhoondo, phir mile hue ka summary banwao"
+         },
+         "next": "n3",
+         "tokens": 0
+        }
+       ]
+      },
+      {
+       "id": "n2",
+       "situation": {
+        "en": "Five neat citations appear.",
+        "hinglish": "Paanch saaf-suthre citations aa gaye."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Paste them into the essay",
+          "hinglish": "Essay mein chipka do"
+         },
+         "next": "e_hall",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Look each one up",
+          "hinglish": "Har ek ko dhoondo"
+         },
+         "next": "n3",
+         "tokens": 0
+        }
+       ]
+      },
+      {
+       "id": "n3",
+       "situation": {
+        "en": "You open a real paper. It studied a small group.",
+        "hinglish": "Asli paper khola. Study chhote group par thi."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Write 'this proves it for everyone'",
+          "hinglish": "Likho 'yeh sabke liye proved hai'"
+         },
+         "next": "e_wrong",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "State the finding with its limit",
+          "hinglish": "Finding uski limit ke saath likho"
+         },
+         "next": "e_ok",
+         "tokens": 0
+        }
+       ]
+      }
+     ],
+     "endings": [
+      {
+       "id": "e_hall",
+       "outcome": "hallucination",
+       "message": {
+        "en": "Simulated failure: a cited paper does not exist.",
+        "hinglish": "Simulated failure: cite kiya paper hai hi nahi."
+       },
+       "takeaway": {
+        "en": "Never cite what you have not opened.",
+        "hinglish": "Jo khola nahi, woh cite mat karo."
+       }
+      },
+      {
+       "id": "e_wrong",
+       "outcome": "wrong_answer",
+       "message": {
+        "en": "The source is real, but your claim goes beyond it.",
+        "hinglish": "Source asli hai, par tumhara claim us se aage nikal gaya."
+       },
+       "takeaway": {
+        "en": "A real citation can still be misused.",
+        "hinglish": "Asli citation ka bhi galat use hota hai."
+       }
+      },
+      {
+       "id": "e_ok",
+       "outcome": "success",
+       "message": {
+        "en": "Accurate and defensible.",
+        "hinglish": "Sahi aur defend karne layak."
+       },
+       "takeaway": {
+        "en": "Open, read, state limits.",
+        "hinglish": "Kholo, padho, limit batao."
+       }
+      }
+     ]
+    }
+   ],
+   "xp": {
+    "hook": 5,
+    "concept": 5,
+    "comparison": 10,
+    "quizPerQuestion": 10,
+    "template": 5,
+    "mission": 50
+   }
+  },
+  {
+   "id": "w1-l6",
+   "world": 1,
+   "order": 6,
+   "lastVerified": "2026-11-28",
+   "estimatedMinutes": 8,
+   "title": {
+    "en": "The VERIFY Workflow",
+    "hinglish": "VERIFY Workflow: bhejne se pehle jaancho"
+   },
+   "hook": {
+    "en": "An AI summary of a scholarship notice says the last date is 30 June. You are about to forward it to your whole class group. What do you check in two minutes?",
+    "hinglish": "Scholarship notice ki AI summary kehti hai last date 30 June hai. Tum poore class group mein forward karne wale ho. Do minute mein kya check karoge?"
+   },
+   "concept": {
+    "en": "VERIFY before you rely:\n\n- V: View the claims one by one\n- E: Evidence from the primary source\n- R: Recompute numbers\n- I: Inspect dates and versions\n- F: Flag each: confirmed, wrong or unknown\n- Y: You decide what to send\n\nCheck hardest where mistakes cost money, marks, health or trust.",
+    "hinglish": "Bharosa karne se pehle VERIFY:\n\n- V: View, claims ek-ek karke dekho\n- E: Evidence, asli source se\n- R: Recompute, numbers dobara jodo\n- I: Inspect, date aur version\n- F: Flag: confirmed, wrong ya unknown\n- Y: You, aakhri faisla tumhara\n\nJahan paisa, marks, health ya bharosa daav pe ho, wahan sabse zyada check."
+   },
+   "comparison": {
+    "bad": {
+     "en": "Is this summary correct? Answer yes or no.",
+     "hinglish": "Yeh summary sahi hai? Haan ya na bolo."
+    },
+    "pro": {
+     "en": "List every factual claim in this summary as a table: claim | exact line in the notice | status (confirmed / wrong / unknown). Do not mark confirmed without a line.",
+     "hinglish": "Is summary ke har factual claim ki table banao: claim | notice ki exact line | status (confirmed / wrong / unknown). Line ke bina confirmed mat likhna."
+    },
+    "reasons": [
+     {
+      "technique": "claim-splitting",
+      "why": {
+       "en": "Each fact is tested on its own.",
+       "hinglish": "Har fact alag se test hota hai."
+      }
+     },
+     {
+      "technique": "evidence-required",
+      "why": {
+       "en": "No line, no 'confirmed'.",
+       "hinglish": "Line nahi toh 'confirmed' nahi."
+      }
+     },
+     {
+      "technique": "three-states",
+      "why": {
+       "en": "'Unknown' stops forced guesses.",
+       "hinglish": "'Unknown' zabardasti andaze rokta hai."
+      }
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "q1",
+     "scenario": {
+      "en": "Two AI apps give the same last date. Is it verified?",
+      "hinglish": "Do AI apps ne same last date batayi. Verified?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "Yes, two agree",
+        "hinglish": "Haan, do sahmat hain"
+       },
+       "feedback": {
+        "en": "Wrong: both may rely on the same old information.",
+        "hinglish": "Galat: dono same purani info pe chal sakte hain."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "No; open the official notice",
+        "hinglish": "Nahi; official notice kholo"
+       },
+       "feedback": {
+        "en": "Right: agreement is a hint, not proof.",
+        "hinglish": "Sahi: sahmati ishara hai, saboot nahi."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "Yes, if both sound confident",
+        "hinglish": "Haan, agar dono confident hain"
+       },
+       "feedback": {
+        "en": "Wrong: tone is not evidence.",
+        "hinglish": "Galat: tone saboot nahi."
+       }
+      }
+     ],
+     "correctOptionId": "b"
+    },
+    {
+     "id": "q2",
+     "scenario": {
+      "en": "One claim has no source either way. How do you mark it?",
+      "hinglish": "Ek claim ka kisi taraf saboot nahi. Kya mark karoge?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": {
+        "en": "Unknown, and say so if you share it",
+        "hinglish": "Unknown, aur share karo toh yeh batao"
+       },
+       "feedback": {
+        "en": "Right: honesty about gaps protects readers.",
+        "hinglish": "Sahi: gap batana padhne wale ko bachata hai."
+       }
+      },
+      {
+       "id": "b",
+       "label": {
+        "en": "Confirmed, since nothing disproves it",
+        "hinglish": "Confirmed, kyunki kisi ne galat nahi kaha"
+       },
+       "feedback": {
+        "en": "Wrong: absence of disproof is not proof.",
+        "hinglish": "Galat: galat saabit na hona, sahi saabit hona nahi."
+       }
+      },
+      {
+       "id": "c",
+       "label": {
+        "en": "Wrong, since it has no source",
+        "hinglish": "Wrong, kyunki source nahi"
+       },
+       "feedback": {
+        "en": "Wrong: it may be true; you do not know.",
+        "hinglish": "Galat: sach bhi ho sakta hai; tumhe pata nahi."
+       }
+      }
+     ],
+     "correctOptionId": "a"
+    }
+   ],
+   "template": {
+    "body": {
+     "en": "Claim: [claim]\nPrimary source: [source]\nExact line: [line]\nNumbers rechecked: [calculation]\nDate or version: [date]\nStatus: [status]",
+     "hinglish": "Claim: [claim]\nPrimary source: [source]\nExact line: [line]\nNumbers dobara check: [calculation]\nDate ya version: [date]\nStatus: [status]"
+    },
+    "variables": [
+     "claim",
+     "source",
+     "line",
+     "calculation",
+     "date",
+     "status"
+    ]
+   },
+   "mission": {
+    "instructions": {
+     "en": "Take one AI answer you used recently. Verify three claims using the template.",
+     "hinglish": "Haal mein use kiya ek AI jawab lo. Template se teen claims verify karo."
+    },
+    "timeLimitSeconds": 120,
+    "selfCheck": [
+     {
+      "en": "Did you open a primary source?",
+      "hinglish": "Primary source khola?"
+     },
+     {
+      "en": "Is each claim flagged?",
+      "hinglish": "Har claim pe flag laga?"
+     },
+     {
+      "en": "Did you fix or remove wrong ones?",
+      "hinglish": "Galat claims theek kiye ya hataye?"
+     }
+    ],
+    "artifactType": "text"
+   },
+   "challenges": [
+    {
+     "id": "w1-l6-a",
+     "type": "assemble_blocks",
+     "title": {
+      "en": "Order the VERIFY steps",
+      "hinglish": "VERIFY steps order mein lagao"
+     },
+     "instructions": {
+      "en": "Tap the six steps in order.",
+      "hinglish": "Chhe steps order mein tap karo."
+     },
+     "xp": 20,
+     "blocks": [
+      {
+       "id": "v",
+       "label": {
+        "en": "View the claims",
+        "hinglish": "Claims dekho"
+       }
+      },
+      {
+       "id": "e",
+       "label": {
+        "en": "Find the evidence",
+        "hinglish": "Saboot dhoondo"
+       }
+      },
+      {
+       "id": "r",
+       "label": {
+        "en": "Recompute numbers",
+        "hinglish": "Numbers dobara jodo"
+       }
+      },
+      {
+       "id": "i",
+       "label": {
+        "en": "Inspect dates",
+        "hinglish": "Date check karo"
+       }
+      },
+      {
+       "id": "f",
+       "label": {
+        "en": "Flag each claim",
+        "hinglish": "Har claim flag karo"
+       }
+      },
+      {
+       "id": "y",
+       "label": {
+        "en": "You decide",
+        "hinglish": "Faisla tum karo"
+       }
+      },
+      {
+       "id": "fw",
+       "label": {
+        "en": "Forward first, check later",
+        "hinglish": "Pehle forward, baad mein check"
+       },
+       "trapFeedback": {
+        "en": "Harm happens before the check.",
+        "hinglish": "Nuksaan check se pehle ho jayega."
+       }
+      }
+     ],
+     "acceptedOrders": [
+      [
+       "v",
+       "e",
+       "r",
+       "i",
+       "f",
+       "y"
+      ]
+     ],
+     "successFeedback": {
+      "en": "That is the full loop.",
+      "hinglish": "Yahi poora loop hai."
+     },
+     "retryFeedback": {
+      "en": "Spell V-E-R-I-F-Y.",
+      "hinglish": "V-E-R-I-F-Y spell karo."
+     }
+    },
+    {
+     "id": "w1-l6-f",
+     "type": "spot_the_flaw",
+     "title": {
+      "en": "Find the weak check",
+      "hinglish": "Kamzor check pakdo"
+     },
+     "instructions": {
+      "en": "Tap the line that does not really verify anything.",
+      "hinglish": "Woh line tap karo jo asal mein kuch verify nahi karti."
+     },
+     "xp": 20,
+     "lines": [
+      {
+       "id": "l1",
+       "text": {
+        "en": "Opened the board's official notice",
+        "hinglish": "Board ka official notice khola"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "Primary source: good.",
+        "hinglish": "Primary source: achha."
+       }
+      },
+      {
+       "id": "l2",
+       "text": {
+        "en": "Matched the date with the line in the notice",
+        "hinglish": "Date ko notice ki line se milaya"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "A direct check.",
+        "hinglish": "Seedha check."
+       }
+      },
+      {
+       "id": "l3",
+       "text": {
+        "en": "Asked the same AI 'Are you sure?' and accepted yes",
+        "hinglish": "Usi AI se 'pakka?' poocha aur haan maan liya"
+       },
+       "isFlaw": true,
+       "feedback": {
+        "en": "Flaw: self-confirmation is not independent evidence.",
+        "hinglish": "Galti: khud ki haan alag saboot nahi."
+       }
+      },
+      {
+       "id": "l4",
+       "text": {
+        "en": "Checked whether a newer notice replaced it",
+        "hinglish": "Dekha ki naya notice toh nahi aaya"
+       },
+       "isFlaw": false,
+       "feedback": {
+        "en": "Good version check.",
+        "hinglish": "Achha version check."
+       }
+      }
+     ],
+     "successFeedback": {
+      "en": "Verification needs something outside the answer.",
+      "hinglish": "Verification ke liye jawab ke bahar ka saboot chahiye."
+     }
+    },
+    {
+     "id": "w1-l6-s",
+     "type": "branching_sim",
+     "title": {
+      "en": "Forward or not?",
+      "hinglish": "Forward karein ya nahi?"
+     },
+     "instructions": {
+      "en": "Your class trusts you. Decide what to do.",
+      "hinglish": "Class tum par bharosa karti hai. Faisla lo."
+     },
+     "xp": 30,
+     "startNodeId": "n1",
+     "nodes": [
+      {
+       "id": "n1",
+       "situation": {
+        "en": "The AI summary shows a date and an income limit.",
+        "hinglish": "AI summary mein ek date aur income limit hai."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Forward now",
+          "hinglish": "Abhi forward karo"
+         },
+         "next": "e_hall",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Open the official notice",
+          "hinglish": "Official notice kholo"
+         },
+         "next": "n2",
+         "tokens": 0
+        }
+       ]
+      },
+      {
+       "id": "n2",
+       "situation": {
+        "en": "The date matches. The notice has a newer correction attached.",
+        "hinglish": "Date match karti hai. Notice ke saath ek naya correction juda hai."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Ignore the correction",
+          "hinglish": "Correction ignore karo"
+         },
+         "next": "e_wrong",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Read the correction",
+          "hinglish": "Correction padho"
+         },
+         "next": "n3",
+         "tokens": 0
+        }
+       ]
+      },
+      {
+       "id": "n3",
+       "situation": {
+        "en": "The correction changes the date. The income limit is unclear.",
+        "hinglish": "Correction ne date badal di. Income limit clear nahi."
+       },
+       "choices": [
+        {
+         "id": "c1",
+         "label": {
+          "en": "Send new date and mark the limit 'please confirm with office'",
+          "hinglish": "Nayi date bhejo, limit par likho 'office se confirm karo'"
+         },
+         "next": "e_ok",
+         "tokens": 0
+        },
+        {
+         "id": "c2",
+         "label": {
+          "en": "Guess the income limit",
+          "hinglish": "Income limit ka andaza likh do"
+         },
+         "next": "e_hall",
+         "tokens": 0
+        }
+       ]
+      }
+     ],
+     "endings": [
+      {
+       "id": "e_hall",
+       "outcome": "hallucination",
+       "message": {
+        "en": "Simulated failure: an unsupported detail spread to the class.",
+        "hinglish": "Simulated failure: bina saboot ki baat class mein phail gayi."
+       },
+       "takeaway": {
+        "en": "Share only what you can support.",
+        "hinglish": "Wahi bhejo jiska saboot ho."
+       }
+      },
+      {
+       "id": "e_wrong",
+       "outcome": "wrong_answer",
+       "message": {
+        "en": "Students followed an outdated date.",
+        "hinglish": "Students ne purani date follow ki."
+       },
+       "takeaway": {
+        "en": "Check for newer versions.",
+        "hinglish": "Naya version check karo."
+       }
+      },
+      {
+       "id": "e_ok",
+       "outcome": "success",
+       "message": {
+        "en": "Class gets the right date and an honest note.",
+        "hinglish": "Class ko sahi date aur imaandaar note mila."
+       },
+       "takeaway": {
+        "en": "Confirm what you can, flag what you cannot.",
+        "hinglish": "Jo confirm ho woh batao, baaki flag karo."
+       }
+      }
+     ]
+    }
+   ],
+   "xp": {
+    "hook": 5,
+    "concept": 5,
+    "comparison": 10,
+    "quizPerQuestion": 10,
+    "template": 5,
+    "mission": 50
+   }
+  }
+ ]
+}
